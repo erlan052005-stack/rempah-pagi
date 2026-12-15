@@ -7,9 +7,7 @@ const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTi
 const rp=n=>"Rp "+Number(n||0).toLocaleString("id-ID");
 const act=id=>`<div class="acts"><button class="btn sm alt" data-e="${id}">Ubah</button><button class="btn sm ghost" data-d="${id}">Hapus</button></div>`;
 const load=k=>{try{return Store.list(k)}catch(e){return null}};
-function gate(){const a=authed();$("login").classList.toggle("hide",a);$("dash").classList.toggle("hide",!a);if(a)draw()}
-$("lf").onsubmit=e=>{e.preventDefault();if($("u").value==="admin"&&$("p").value==="admin123"){sessionStorage.setItem("rp_admin","1");$("lerr").textContent="";gate()}else $("lerr").textContent="Pengguna atau kata sandi salah."};
-$("out").onclick=()=>{sessionStorage.removeItem("rp_admin");gate()};
+$("out").onclick=()=>{sessionStorage.removeItem("rp_admin");location.href="admin.html"};
 $("reset").onclick=()=>{if(confirm("Kembalikan semua data ke contoh awal?")){Store.reset();draw();toast("Data dikembalikan")}};
 document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw()});
 function draw(){const c=CFG[tab];$("ttl").textContent=c.t;$("sub").textContent=c.sub;
@@ -34,4 +32,4 @@ $("df").onsubmit=e=>{e.preventDefault();const o={};
  for(const [k,,t] of CFG[tab].f){const v=$("f_"+k).value.trim();if(!v){$("msg").textContent="Semua kolom wajib diisi.";return}o[k]=t==="number"?Number(v):v}
  try{const d=Store.list(tab);if(edit)Object.assign(d.find(x=>x.id===edit),o);else{o.id=Date.now();if(tab==="posts")o.date=new Date().toISOString().slice(0,10);d.push(o)}
  Store.save(tab,d);$("dlg").close();draw();toast("Tersimpan")}catch(err){$("msg").textContent="Gagal menyimpan: "+err.message}};
-gate();
+draw();
