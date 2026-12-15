@@ -2,7 +2,7 @@
 Situs statis (HTML/CSS/JS murni, tanpa build). Admin demo di `/admin.html` (admin / admin123) — **login ini hanya demonstrasi, tidak aman untuk produksi**. Data disimpan di localStorage.
 
 ## Struktur
-Semua file di root: index.html, admin.html (login), dashboard.html (dasbor), style.css, admin.css, store.js, app.js, scene.js, login.js, admin.js, vercel.json, netlify.toml, .nojekyll
+Semua file di root: index.html, admin.html (login), dashboard.html (dasbor), style.css, admin.css, store.js, app.js, scene.js, login.js, dashboard.js, vercel.json, netlify.toml, .nojekyll
 
 ## Jalankan lokal
 Buka `index.html`, atau `python3 -m http.server`.
