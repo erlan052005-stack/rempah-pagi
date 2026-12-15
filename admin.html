@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin — Rempah Pagi</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
+<main class="wrap">
+<p class="warn" role="note"><b>Mode demonstrasi.</b> Login ini hanya di sisi browser dan <b>tidak aman</b> untuk produksi. Data tersimpan di localStorage perangkat ini saja.</p>
+<section id="login"><h1>Login Admin</h1><p>Demo: <code>admin</code> / <code>admin123</code></p>
+<div class="card"><label for="u">Pengguna</label><input id="u" autocomplete="username"><label for="p">Kata sandi</label><input id="p" type="password" autocomplete="current-password">
+<p id="lerr" class="msg" role="alert"></p><button class="btn" id="lbtn">Masuk</button></div></section>
+<section id="dash" class="hide"><h1>Dasbor</h1><a href="index.html">← Lihat situs</a> · <button class="btn sm alt" id="out">Keluar</button>
+<div class="tabs" role="tablist"><button class="btn alt" role="tab" data-t="products" aria-selected="true">Produk</button><button class="btn alt" role="tab" data-t="posts" aria-selected="false">Microblog</button></div>
+<div class="card"><h2 id="ft">Tambah</h2><div id="form"></div><p id="msg" class="msg" role="status"></p><button class="btn" id="save">Simpan</button> <button class="btn alt" id="cancel">Batal</button></div>
+<h2>Daftar</h2><div id="list" aria-live="polite"></div></section></main>
+<script src="./store.js"></script><script src="./admin.js"></script></body></html>
